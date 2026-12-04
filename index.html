@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#741f2b">
+<meta name="description" content="Create transparent PNG images from Tulu and Kannada text with Tulu PNG. Choose a font, adjust the size and color, and download your image.">
+<title>Tulu PNG</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tulu PNG">
+<meta property="og:title" content="Tulu PNG">
+<meta property="og:description" content="Create transparent PNG images from Tulu and Kannada text. Choose a font, adjust the size and color, and download your image.">
+<meta property="og:url" content="https://tulupng.in/">
+<meta property="og:image" content="https://tulupng.in/tulu-png-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tulu PNG logo and name on a light background">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg?v=2#favicon" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="style.css?v=3">
+<script src="mapping.js" defer></script>
+<script src="converter.js" defer></script>
+<script src="svg-export.js?v=1" defer></script>
+<script src="app.js?v=3" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="white"/><circle cx="15" cy="17" r="2.5" fill="white"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15" cy="8" r="1"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 10a9 9 0 1 1 .4 6"/></symbol>
+<symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+<symbol id="center" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+</svg>
+<header class="topbar" id="top" tabindex="-1"><div class="topbar-inner">
+<a class="brand" href="./" aria-label="Tulu PNG home">
+  <img class="brand-icon" src="icon.svg?v=2" width="40" height="40" alt="">
+  <span>Tulu PNG</span>
+</a>
+</div></header>
+<main class="shell">
+  <section class="intro"><h1>Tulu <span>PNG</span></h1><p>Write, Customize &amp; Download Your Text as PNG or SVG</p></section>
+  <div class="workspace">
+    <div class="editor">
+      <section class="card text-card" aria-labelledby="text-label">
+        <div class="card-head"><h2><svg><use href="#type"/></svg><label id="text-label" for="text">Your text</label></h2><button class="quiet" id="clear" type="button">Clear Text</button></div>
+        <textarea id="text" dir="auto" placeholder="Type or paste your text here…" spellcheck="false" autocapitalize="off" autocorrect="off">ನಮಸ್ಕಾರ</textarea>
+        <div class="text-foot"><span>Press Enter for a new line</span><output id="count" for="text"></output></div>
+        <div class="font-conversion" id="font-conversion" hidden>
+          <label for="converted-text">Converted keyboard text</label>
+          <textarea id="converted-text" dir="ltr" rows="2" readonly spellcheck="false" aria-describedby="font-note"></textarea>
+          <p id="font-note">Type or paste Kannada to convert it automatically. You can also type the font’s keyboard codes directly in Your text.</p>
+        </div>
+        <a class="preview-jump quiet" href="#live-preview">View preview and download ↓</a>
+      </section>
+      <form class="card settings" id="settings" aria-labelledby="settings-label">
+        <div class="card-head"><h2 id="settings-label"><svg><use href="#tune"/></svg> Customize</h2><button class="quiet" type="reset"><svg><use href="#reset"/></svg> Reset Settings</button></div>
+        <div class="control-grid">
+          <label class="control">Font Family
+            <select name="family" id="family">
+              <optgroup label="Tulu Fonts">
+                <option selected>Mandara</option><option>Kepula</option><option>Darage</option><option>Palantulu</option>
+              </optgroup>
+              <optgroup label="General">
+                <option>Open Sans</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Times New Roman</option><option>Courier New</option>
+              </optgroup>
+              <optgroup label="Kannada (Unicode)">
+                <option>Noto Sans Kannada</option><option>Noto Serif Kannada</option><option>Anek Kannada</option><option>Baloo Tamma 2</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="control">Font Weight<select name="weight" id="weight"><option value="400" selected>Regular</option><option value="500">Medium</option><option value="700">Bold</option><option value="800">Extra Bold</option></select></label>
+          <label class="control wide"><span class="range-label">Font Size <output id="size-value" for="size"></output></span><input type="range" aria-label="Font Size" name="size" id="size" min="8" max="240" value="100"></label>
+          <div class="control"><label for="ink">Text Color</label><div class="color-field"><input type="color" id="ink" value="#741f2b"><output id="ink-value" for="ink"></output></div></div>
+          <fieldset class="control"><legend>Text Alignment</legend><div class="segments">
+            <label><input type="radio" name="alignment" value="left" aria-label="Left"><svg><use href="#left"/></svg></label>
+            <label><input type="radio" name="alignment" value="center" aria-label="Center" checked><svg><use href="#center"/></svg></label>
+            <label><input type="radio" name="alignment" value="right" aria-label="Right"><svg><use href="#right"/></svg></label>
+          </div></fieldset>
+          <label class="control wide"><span class="range-label">Line Spacing <output id="line-value" for="line"></output></span><input type="range" aria-label="Line Spacing" id="line" min="0.8" max="3" step="0.05" value="1.2"></label>
+          <div class="control wide background-control"><span>Background</span><div class="background-row">
+            <label class="toggle-label"><input type="checkbox" id="transparent" checked><span class="switch" aria-hidden="true"></span> Transparent</label>
+            <div class="color-field background-color"><input type="color" id="background" aria-label="Background color" value="#ffffff" disabled><output id="background-value" for="background"></output></div>
+          </div></div>
+        </div>
+      </form>
+    </div>
+    <section class="card preview-card" id="live-preview" tabindex="-1" aria-labelledby="preview-label">
+      <div class="card-head"><h2 id="preview-label"><svg><use href="#image"/></svg> Live preview</h2><span class="live"><i></i> LIVE</span></div>
+      <div id="stage" class="stage checker">
+        <canvas id="preview" role="img" aria-label="Text image preview"></canvas>
+        <div class="empty" id="empty" hidden><svg><use href="#type"/></svg><p>Your preview appears here</p></div>
+      </div>
+      <div class="preview-info"><span id="dimensions">—</span><span id="mode">Transparent background</span></div>
+      <div class="export"><div class="export-buttons"><button class="primary" type="button" id="download" disabled><svg><use href="#download-icon"/></svg> Download PNG</button><button class="primary secondary-export" type="button" id="download-svg" disabled><svg><use href="#download-icon"/></svg> Download SVG</button></div><p id="svg-note" hidden>SVG requires a bundled font. Choose a Tulu, Kannada or Open Sans font.</p><div class="mobile-save" id="mobile-save" hidden><button class="quiet" id="share-png" type="button" hidden>Share PNG</button><a class="quiet" id="open-png" target="_blank" rel="noopener">Open PNG</a></div><div class="mobile-save" id="svg-mobile-save" hidden><a class="quiet" id="open-svg" target="_blank" rel="noopener">Open SVG</a></div><p id="status" aria-live="polite">High-resolution PNG</p><a class="back-top quiet" href="#top">Back to top ↑</a></div>
+    </section>
+  </div>
+</main>
+  <footer class="site-footer">
+  Developed by <span>Prithvi Tuluve</span>
+</footer>
+</body>
+</html>
