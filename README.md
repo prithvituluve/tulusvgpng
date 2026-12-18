@@ -126,3 +126,7 @@ browser supports sharing image files.
 - The font engine is hosted locally with the website and is loaded only when needed. No CDN or backend is required. Serve the files over HTTP(S) rather than double-clicking index.html, because the exporter fetches the bundled font files.
 - On mobile, use Open SVG if the download does not start.
 - The original Tulu font files were supplied without separate license notices. Confirm that the font owners permit online glyph-outline export before publishing this feature.
+
+## Scheduled launch on Cloudflare Workers
+
+For the scheduled 23 December 2026 launch, follow DEPLOYMENT.md instead of the GitHub Pages instructions above.
