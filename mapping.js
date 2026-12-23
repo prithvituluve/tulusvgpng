@@ -1,6 +1,8 @@
+
 /*
     Mappings between Kannada and Baravu format (ASCII)
- */
+    Includes special Tulu characters using *
+*/
 
 const KB_CHARACTER_SETS = {
     consonants: "ಕಖಗಘಙಚಛಜಝಞಟಠಡಢಣತಥದಧನಪಫಬಭಮಯರಲವಶಷಸಹಳೞಱ",
@@ -63,7 +65,7 @@ const KB_CONSONANTS_MAPPING = {
 };
 
 const KB_DEPENDENT_VOWEL_SIGNS_MAPPING = {
-    '್': 'A',      // Virama/Halant
+    '್': 'A',
     'ಾ': 'a',
     'ು': 'u',
     'ೂ': 'U',
@@ -75,11 +77,11 @@ const KB_DEPENDENT_VOWEL_SIGNS_MAPPING = {
 };
 
 const KB_SIGNS_MAPPING = {
-    'ಂ': 'M',      // Anusvara
-    'ಃ': 'H',      // Visarga
-    '‌': 'X',      // ZWNJ
-    '‍': '',       // ZWJ (removed)
-    'ä': 'A'       // Alternative halant/virama marker
+    'ಂ': 'M',
+    'ಃ': 'H',
+    '\u200C': 'X',
+    '\u200D': '',
+    'ä': 'A'
 };
 
 const KB_DIGITS_MAPPING = {
@@ -100,18 +102,121 @@ const KB_PREDEFINED_PHRASES = {
     'ಓಂ': 'FAamXA'
 };
 
-// Vowel signs that need pre-positioning before the consonant cluster
+// Vowels positioned before consonant clusters
+
 const KB_PRE_POSITIONED_VOWELS = {
-    'ೖ': 'ee',     // AI length mark
-    'ೆ': 'e',      // E sign
-    'ೇ': 'E',      // EE sign
-    'ೈ': 'ee',     // AI sign
-    'ೊ': 'e',      // O sign (needs 'a' after cluster)
-    'ೋ': 'F'       // OO sign (needs 'a' after cluster)
+    'ೖ': 'ee',
+    'ೆ': 'e',
+    'ೇ': 'E',
+    'ೈ': 'ee',
+    'ೊ': 'e',
+    'ೋ': 'F'
 };
 
-// Composite vowel markers (need special suffix handling)
+// Composite vowel suffixes
+
 const KB_COMPOSITE_VOWEL_SUFFIXES = {
-    'ೊ': 'a',      // Add 'a' after cluster
-    'ೋ': 'a'       // Add 'a' after cluster
+    'ೊ': 'a',
+    'ೋ': 'a'
 };
+
+
+// ==========================================
+// SPECIAL TULU CHARACTER MAPPINGS
+// ==========================================
+
+// Special independent vowels
+
+const KB_SPECIAL_VOWELS_MAPPING = {
+    'ಎ*': 'oA',
+    'ಏ*': 'OA'
+};
+
+// Generate special mappings for every
+// consonant in KB_CONSONANTS_MAPPING.
+
+for (const [letter, code] of Object.entries(
+    KB_CONSONANTS_MAPPING
+)) {
+
+    // Short special E vowel
+    // ಕೆ* = ok, ಮೆ* = om, ನೆ* = on
+
+    KB_SPECIAL_VOWELS_MAPPING[letter + 'ೆ*'] =
+        'o' + code;
+
+    // Long special E vowel (Dheergha)
+    // ಕೇ* = Ok, ಮೇ* = Om, ನೇ* = On
+
+    KB_SPECIAL_VOWELS_MAPPING[letter + 'ೇ*'] =
+        'O' + code;
+
+    // Special U vowel
+    // ಕು* = kuA, ಮು* = muA, ನು* = nuA
+
+    KB_SPECIAL_VOWELS_MAPPING[letter + 'ು*'] =
+        code + 'uA';
+}
+
+
+// ==========================================
+// SPECIAL CHARACTER CONVERSION
+// ==========================================
+
+// Convert special characters only when
+// a literal asterisk (*) is present.
+//
+// Normal Kannada characters remain unchanged.
+
+function KB_convertSpecialCharacters(text) {
+
+    if (typeof text !== 'string') {
+        return text;
+    }
+
+    return text.replace(
+        /([\u0C95-\u0CB9][ೆೇು]|[ಎಏ])\*/gu,
+        function (match) {
+
+            return KB_SPECIAL_VOWELS_MAPPING[match]
+                ?? match;
+
+        }
+    );
+}
+
+
+// ==========================================
+// SPECIAL CHARACTER USAGE EXAMPLES
+// ==========================================
+//
+// ಕೆ   = ek
+// ಕೆ*  = ok
+//
+// ಕೇ   = Ek
+// ಕೇ*  = Ok
+//
+// ಮೆ*  = om
+// ಮೇ*  = Om
+//
+// ನೆ*  = on
+// ನೇ*  = On
+//
+// ಲೆ*  = ol
+// ಲೇ*  = Ol
+//
+// ಡೆ*  = ow
+// ಡೇ*  = Ow
+//
+// ಯೆ*  = oy
+// ಯೇ*  = Oy
+//
+// ಎ*   = oA
+// ಏ*   = OA
+//
+// ಕು*  = kuA
+//
+// ಮಲ್ಪುವೆ* = mlApuov
+// ಮಲ್ಪುವೇ* = mlApuOv
+//
+// ==========================================
